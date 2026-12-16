@@ -66,6 +66,10 @@ const EVENTO = {
 // Quién invitó: .../nutraceuticos/maria llega aquí como ?de=maria y se vuelve a mostrar como /maria
 const INVITA = (new URLSearchParams(location.search).get("de") || "").normalize("NFD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+// Quien tiene otra fecha. Los demás usan la de arriba
+Object.assign(EVENTO, {
+  "isidro-ramirez": { diaSemana: "Miércoles", fecha: "23 DIC", inicio: "2026-12-23T19:00:00-08:00", calendario: "evento-23-dic.ics" }
+}[INVITA]);
 if (INVITA && location.protocol !== "file:") {
   history.replaceState(null, "", location.pathname.replace(/[^/]*$/, "") + INVITA + location.hash);
 }
