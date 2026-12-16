@@ -63,6 +63,12 @@ const EVENTO = {
   conexion: "https://script.google.com/macros/s/AKfycbwrZrRXAZnVSXio3ZXIHJxfNxzXjV1SY2AbgqV-7_9kJAEPN6EwTgTTsCCdWTqZ9TfSXg/exec"
 };
 /* ============================================================ */
+// Quién invitó: .../nutraceuticos/maria llega aquí como ?de=maria y se vuelve a mostrar como /maria
+const INVITA = (new URLSearchParams(location.search).get("de") || "").normalize("NFD").toLowerCase()
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+if (INVITA && location.protocol !== "file:") {
+  history.replaceState(null, "", location.pathname.replace(/[^/]*$/, "") + INVITA + location.hash);
+}
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");
 </script>
 
@@ -888,7 +894,7 @@ $("formulario").addEventListener("submit", async ev => {
     let r;
     if (EVENTO.conexion) {
       // Sin encabezados: así Google acepta la petición desde otra página
-      const resp = await fetch(EVENTO.conexion, { method: "POST", body: JSON.stringify(datos) });
+      const resp = await fetch(EVENTO.conexion, { method: "POST", body: JSON.stringify({ ...datos, de: INVITA }) });
       r = await resp.json();
       if (!r.ok) throw new Error(r.error);
     } else {
