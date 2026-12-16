@@ -391,7 +391,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 
           <button class="boton" id="enviar">Registrarme</button>
           <p class="error" id="e-envio" role="alert" hidden>No pudimos guardar tu registro. Revisa tu conexión e inténtalo de nuevo.</p>
-          <p class="nota">Usamos tus datos para enviarte la información del evento.</p>
+          <p class="nota">Regístrate para recibir el enlace 🔗 para conectarte.</p>
         </form>
       </div>
 
@@ -561,7 +561,7 @@ function abrir(recien) {
   const a = document.createElement("a");
   a.href = "#panel";
   a.className = "ya";
-  a.textContent = "Regístrate para recibir el enlace 🔗 para conectarte";
+  a.textContent = "¡Listo! Ya puedes registrarte";
   $("aviso").replaceChildren(a);
   hojas();
   try { localStorage.setItem(VISTO, "1"); } catch {}
