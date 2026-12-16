@@ -35,12 +35,12 @@ const EVENTO = {
   zona:        "Hora de Tijuana",
   hora:        "7:00 PM",
   lugar:       "ZOOM",
+  presenta:    "Ing. Isidro Ramírez",
 
-  // Temas, tomados de tu video. dibujo: "cromosoma", "mitocondria" o "ficha"
+  // Lo que se va a aprender. dibujo: "patente" o "franquicia"
   temas: [
-    { dibujo: "cromosoma",   titulo: "Telómeros",       texto: "Protegen los extremos de los cromosomas." },
-    { dibujo: "mitocondria", titulo: "Mitocondrias",    texto: "Ayudan a producir energía para tus células." },
-    { dibujo: "ficha",       titulo: "Fichas técnicas", texto: "Ingredientes, cantidad por porción y estudios." }
+    { dibujo: "patente",    titulo: "Patentes relacionadas con nuestros nutracéuticos" },
+    { dibujo: "franquicia", titulo: "Cómo adquirir una franquicia de distribución" }
   ],
 
   // Archivo para agendar en iPhone. Si cambias la fecha, también hay que cambiarla ahí
@@ -107,7 +107,9 @@ h1, h2, h3, p, ol { margin: 0; }
 /* Portada */
 .portada { position: relative; min-height: min(100svh, 860px); padding: 24px var(--lado) 56px; display: flex; flex-direction: column; background: linear-gradient(#fff, #f8fdfe 45%, #e1f2fa); isolation: isolate; }
 #adn { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-.foto { display: block; width: min(88%, 400px); height: auto; margin: 0 auto -28px; -webkit-mask-image: linear-gradient(#000 78%, transparent 98%); mask-image: linear-gradient(#000 78%, transparent 98%); }
+.quien { width: 184px; margin: 0 0 28px; }
+.quien img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.quien figcaption { margin-top: 4px; font-size: 1.125rem; line-height: 1.25; font-weight: 700; text-align: center; white-space: nowrap; }
 .portada-texto { margin-top: auto; }
 .invitacion { white-space: pre-line; font-size: clamp(1.3125rem, 2.5vw, 2rem); line-height: 1.25; font-weight: 500; }
 h1 { margin: 22px 0 8px; font-size: clamp(1.6rem, 10.1vw, 7.6rem); line-height: 1; font-weight: 900; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; }
@@ -146,9 +148,8 @@ h2 { font-size: clamp(1.875rem, 4.4vw, 3.25rem); line-height: 1.08; font-weight:
 .temas { padding: clamp(56px, 8vw, 104px) var(--lado); background: #fff; }
 .temas ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 36px; }
 .temas li { display: grid; grid-template-columns: 96px 1fr; column-gap: 20px; align-items: center; }
-.temas svg { width: 96px; height: 96px; grid-row: 1 / span 2; overflow: visible; }
-.temas h3 { align-self: end; font-size: 1.375rem; line-height: 1.25; }
-.temas p { align-self: start; color: var(--suave); }
+.temas svg { width: 96px; height: 96px; overflow: visible; }
+.temas h3 { text-wrap: balance; font-size: 1.375rem; line-height: 1.25; }
 
 /* Registro */
 .aparta { background: linear-gradient(#f0f9fd, #e1f2fa); padding: clamp(56px, 9vw, 112px) var(--lado); display: grid; gap: 40px; }
@@ -201,8 +202,9 @@ input[aria-invalid="true"] { border-color: var(--error); }
 @media (min-width: 900px) {
   .portada { padding-top: 32px; padding-bottom: 72px; }
   .portada { min-height: min(100svh, 820px); }
-  .foto { position: absolute; z-index: -1; right: calc(var(--lado) - 20px); bottom: 0; width: auto; height: min(90%, 58vw, 730px); margin: 0; -webkit-mask-image: none; mask-image: none; }
-  .portada-texto { width: 52%; margin-bottom: auto; }
+  .quien { width: 250px; }
+  .quien figcaption { font-size: 1.375rem; }
+  .portada-texto { width: 56%; }
   .invitacion { font-size: clamp(1.3125rem, 2.1vw, 1.75rem); }
   h1 { font-size: clamp(2.6rem, 5vw, 4.1rem); }
   .lema { font-size: clamp(1.0625rem, 1.9vw, 1.5rem); }
@@ -218,10 +220,10 @@ input[aria-invalid="true"] { border-color: var(--error); }
   .aparta { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 80px; }
   .panel { padding: 38px; }
   .fijo { display: none; }
-  .temas ul { grid-template-columns: repeat(3, 1fr); gap: 56px; }
-  .temas li { display: block; }
-  .temas svg { width: 132px; height: 132px; margin-bottom: 20px; }
-  .temas p { margin-top: 4px; }
+  .temas ul { grid-template-columns: repeat(2, 1fr); gap: 56px; }
+  .temas li { grid-template-columns: 132px 1fr; column-gap: 32px; }
+  .temas h3 { font-size: 1.625rem; }
+  .temas svg { width: 132px; height: 132px; }
 }
 }
 
@@ -232,7 +234,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 @keyframes brota { from { transform: scale(0); } }
 @keyframes traza { from { stroke-dashoffset: 40; } }
 @keyframes pulso { 50% { transform: scale(1.07); } }
-.anima .foto { animation: entra 1.1s .15s var(--sale) both; }
+.anima .quien { animation: entra 1.1s .15s var(--sale) both; }
 .anima .invitacion { animation: entra .9s .1s var(--sale) both; }
 .anima h1 span { animation: letra .9s calc(.25s + var(--i) * 35ms) var(--sale) both; }
 .anima .lema { animation: entra .9s .75s var(--sale) both; }
@@ -240,16 +242,13 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .anima .accion { animation: entra .9s 1.2s var(--sale) both; }
 .anima .portada:not(.visto) * { animation-play-state: paused; }
 .anima .vacio svg, .anima .sonido svg { animation: pulso 2.6s ease-in-out infinite; }
-@keyframes corre { to { stroke-dashoffset: -44; } }
 @keyframes llena { from { transform: scaleX(0); } }
 @keyframes flota { 50% { transform: translateY(-5px); } }
 .punta { transform-box: fill-box; transform-origin: center; }
 .barra { transform-box: fill-box; transform-origin: left; }
 .anima .temas svg { animation: flota 5s ease-in-out infinite; }
 .anima .temas li:nth-child(2) svg { animation-delay: -1.6s; }
-.anima .temas li:nth-child(3) svg { animation-delay: -3.2s; }
 .anima .punta { animation: pulso 2.2s ease-in-out infinite; }
-.anima .crestas { animation: corre 2.4s linear infinite; }
 .anima .visto .barra { animation: llena 1s calc(.4s + var(--i) * .15s) var(--sale) both; }
 .anima .aparece { opacity: 0; transform: translateY(34px); transition: opacity .8s var(--sale), transform .9s var(--sale); transition-delay: var(--d, 0s); }
 .anima .video.aparece { transform: translateY(50px) scale(.93); transition-duration: 1s, 1.2s; }
@@ -284,7 +283,10 @@ input[aria-invalid="true"] { border-color: var(--error); }
   <div id="resto">
   <section class="portada" id="portada">
     <canvas id="adn" aria-hidden="true"></canvas>
-    <img class="foto" src="img/isidro-foto.webp" alt="Ing. Isidro Ramírez" width="1000" height="1244">
+    <figure class="quien">
+      <img src="img/isidro-foto.webp" alt="" width="1000" height="1244">
+      <figcaption id="presenta"></figcaption>
+    </figure>
     <div class="portada-texto">
       <p class="invitacion" id="invitacion"></p>
       <h1 id="nombre-evento"></h1>
@@ -303,7 +305,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
   </section>
 
   <section class="temas">
-    <h2 class="aparece">De qué vamos a hablar</h2>
+    <h2 class="aparece">Qué vas a aprender</h2>
     <ul id="temas"></ul>
   </section>
 
@@ -389,7 +391,7 @@ const ANIMA = document.documentElement.classList.contains("anima");
 
 // ---------- Textos del evento ----------
 document.title = "Regístrate: " + EVENTO.nombre;
-["invitacion", "descripcion", "diaSemana", "fecha", "zona", "hora", "lugar", "tituloVideo"]
+["invitacion", "descripcion", "diaSemana", "fecha", "zona", "hora", "lugar", "presenta", "tituloVideo"]
   .forEach(c => EVENTO[c].split("*").forEach((trozo, i) => {
     const el = document.createElement("span");
     if (i % 2) el.className = "turquesa";
@@ -412,9 +414,8 @@ $("nombre-evento").setAttribute("aria-label", EVENTO.nombre);
 
 // ---------- Temas ----------
 const DIBUJOS = {
-  cromosoma: '<g fill="none" stroke="#1a92a0" stroke-width="13" stroke-linecap="round"><path d="M34 22C40 44 44 52 60 60C76 68 80 76 86 98"/><path d="M86 22C80 44 76 52 60 60C44 68 40 76 34 98"/></g><g fill="#9bd351"><circle class="punta" cx="33" cy="19" r="10"/><circle class="punta" cx="87" cy="19" r="10"/><circle class="punta" cx="33" cy="101" r="10"/><circle class="punta" cx="87" cy="101" r="10"/></g><circle cx="60" cy="60" r="8" fill="#0b1f58"/>',
-  mitocondria: '<g transform="rotate(-24 60 60)"><rect x="8" y="32" width="104" height="56" rx="28" fill="#e1f2fa" stroke="#0b3775" stroke-width="5"/><path d="M24 60c0-18 10-18 10 0s10 18 10 0 10-18 10 0 10 18 10 0 10-18 10 0 10 18 10 0 8-16 8 0" fill="none" stroke="#1a92a0" stroke-width="5" stroke-linecap="round"/><path class="crestas" d="M24 60c0-18 10-18 10 0s10 18 10 0 10-18 10 0 10 18 10 0 10-18 10 0 10 18 10 0 8-16 8 0" fill="none" stroke="#9bd351" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 34"/></g>',
-  ficha: '<rect x="24" y="10" width="72" height="100" rx="9" fill="#fff" stroke="#0b1f58" stroke-width="5"/><path d="M38 30h30" stroke="#0b1f58" stroke-width="6" stroke-linecap="round"/><g fill="#d5e6f2"><rect x="38" y="46" width="44" height="8" rx="4"/><rect x="38" y="64" width="44" height="8" rx="4"/><rect x="38" y="82" width="44" height="8" rx="4"/></g><rect class="barra" style="--i:0" x="38" y="46" width="38" height="8" rx="4" fill="#1a92a0"/><rect class="barra" style="--i:1" x="38" y="64" width="24" height="8" rx="4" fill="#0b3775"/><rect class="barra" style="--i:2" x="38" y="82" width="32" height="8" rx="4" fill="#9bd351"/>'
+  patente: '<rect x="18" y="8" width="72" height="96" rx="9" fill="#fff" stroke="#0b1f58" stroke-width="5"/><path d="M33 28h28" stroke="#0b1f58" stroke-width="6" stroke-linecap="round"/><g fill="#d5e6f2"><rect x="33" y="43" width="42" height="7" rx="3.5"/><rect x="33" y="58" width="42" height="7" rx="3.5"/></g><rect class="barra" style="--i:0" x="33" y="43" width="42" height="7" rx="3.5" fill="#1a92a0"/><rect class="barra" style="--i:1" x="33" y="58" width="28" height="7" rx="3.5" fill="#1a92a0"/><g class="punta"><path d="M76 90v25l11-7 11 7V90z" fill="#1a92a0"/><circle cx="87" cy="80" r="20" fill="#9bd351" stroke="#fff" stroke-width="4"/><path d="M78 80l6.5 6.5L97 74" fill="none" stroke="#0b1f58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>',
+  franquicia: '<path d="M60 60L22 26M60 60l38-34M60 60L22 96M60 60l38 36" stroke="#1a92a0" stroke-width="5" stroke-linecap="round"/><g fill="#9bd351"><circle class="punta" cx="22" cy="26" r="12"/><circle class="punta" cx="98" cy="26" r="12"/><circle class="punta" cx="22" cy="96" r="12"/><circle class="punta" cx="98" cy="96" r="12"/></g><circle cx="60" cy="60" r="27" fill="#0b1f58"/><path d="M47 58v14h26V58" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M47 48h26l4 10H43z" fill="#9bd351"/><path d="M60 72v-8" stroke="#fff" stroke-width="5"/>'
 };
 const crea = (etiqueta, texto) => { const e = document.createElement(etiqueta); if (texto) e.textContent = texto; return e; };
 EVENTO.temas.forEach((t, i) => {
@@ -422,7 +423,7 @@ EVENTO.temas.forEach((t, i) => {
   li.className = "aparece";
   li.style.setProperty("--d", i * .12 + "s");
   li.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true">' + (DIBUJOS[t.dibujo] || "") + "</svg>";
-  li.append(crea("h3", t.titulo), crea("p", t.texto));
+  li.append(crea("h3", t.titulo));
   $("temas").append(li);
 });
 
@@ -606,9 +607,9 @@ enVista.forEach((_, el) => ojoFijo.observe(el));
   function pinta(t, crece, brote) {
     c.clearRect(0, 0, W, H);
     const movil = W < 900;
-    const R = movil ? 62 : Math.min(125, W * .088), paso = movil ? 15 : 27, bola = movil ? 6.5 : 12.5;
-    const cx = W * (movil ? .6 : .73), cy = movil ? 210 : H * .46;
-    const alto = movil ? 620 : H * 1.3, n = Math.ceil(alto / paso);
+    const R = movil ? 46 : Math.min(125, W * .088), paso = movil ? 15 : 27, bola = movil ? 6.5 : 12.5;
+    const cx = W * (movil ? .8 : .77), cy = movil ? 160 : H * .46;
+    const alto = movil ? 480 : H * 1.3, n = Math.ceil(alto / paso);
     const giro = (movil ? .5 : .36) + inclina * .05, co = Math.cos(giro), se = Math.sin(giro);
     const lugar = (lx, ly) => [cx + lx * co - ly * se, cy + lx * se + ly * co];
     const piezas = [];
@@ -655,7 +656,7 @@ enVista.forEach((_, el) => ojoFijo.observe(el));
     // Desvanece los extremos para que el texto se lea
     c.globalAlpha = 1; c.globalCompositeOperation = "destination-out";
     const f = c.createLinearGradient(0, 0, 0, H);
-    if (movil) { f.addColorStop(Math.min(1, 330 / H), "rgba(0,0,0,0)"); f.addColorStop(Math.min(1, 460 / H), "#000"); }
+    if (movil) { f.addColorStop(Math.min(1, 190 / H), "rgba(0,0,0,0)"); f.addColorStop(Math.min(1, 290 / H), "#000"); }
     else { f.addColorStop(.62, "rgba(0,0,0,0)"); f.addColorStop(1, "rgba(0,0,0,.85)"); }
     c.fillStyle = f; c.fillRect(0, 0, W, H);
     c.globalCompositeOperation = "source-over";
