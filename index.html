@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regístrate: Nutracéuticos</title>
+<meta name="description" content="Presentación en vivo por Zoom. Jueves 17 de diciembre, 7:00 PM, hora de Tijuana.">
+<meta property="og:title" content="Nutracéuticos: la naturaleza respaldada por la ciencia">
+<meta property="og:description" content="Presentación en vivo por Zoom. Jueves 17 de diciembre, 7:00 PM, hora de Tijuana.">
+<meta property="og:image" content="https://ahora0nunca.github.io/nutraceuticos/img/fondo.jpg">
+<meta property="og:url" content="https://ahora0nunca.github.io/nutraceuticos/">
+<link rel="icon" href="img/logo.png">
+
+<script>
+/* ============================================================
+   EDITA SOLO ESTA PARTE
+   ============================================================ */
+const EVENTO = {
+  invitacion:  "Te invito a una presentación en vivo por Zoom",
+  nombre:      "Nutracéuticos",
+  descripcion: "La naturaleza respaldada por la ciencia",
+  diaSemana:   "Jueves",
+  fecha:       "17 DIC",
+  zona:        "Hora de Tijuana",
+  hora:        "7:00 PM",
+  lugar:       "ZOOM",
+  presenta:    "Ing. Isidro Ramírez",
+  cargo:       "Diamante Internacional",
+
+  // Enlace de YouTube, o el nombre de un archivo: "video.mp4"
+  video: "",
+  // Pon true si grabaste con el celular en vertical
+  videoVertical: false,
+
+  // Dirección que te da Google Apps Script (termina en /exec)
+  conexion: ""
+};
+/* ============================================================ */
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --marino: #0a1f5c;
+  --verde: #0b7c8a;
+  --tinta: #0a1f5c;
+  --suave: #46557f;
+  --linea: #7f92b5;
+  --papel: #eef8fc;
+  --error: #b3192b;
+  --franja: linear-gradient(100deg, #0a1a52, #0d3b80 60%, #0f8595);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.5 "Nunito Sans", "Avenir Next", system-ui, sans-serif;
+}
+.prueba { margin: 0; padding: 10px 20px; background: #ffe08a; text-align: center; font-size: .9375rem; }
+main { position: relative; max-width: 1080px; margin: 0 auto; padding: 24px 20px 56px; }
+.fondo { position: absolute; top: 0; right: 0; width: min(620px, 78%); height: auto; mix-blend-mode: multiply;
+  mask-image: linear-gradient(to right, transparent, #000 35%), linear-gradient(to top, transparent, #000 40%); mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 35%), linear-gradient(to top, transparent, #000 40%); -webkit-mask-composite: source-in; }
+header { position: relative; margin-bottom: 24px; }
+.logo { display: block; width: 92px; height: 92px; border-radius: 50%; }
+header .invitacion { margin: 22px 0 0; max-width: 11.5em; font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+h1 { margin: 34px 0 4px; font-size: clamp(2.2rem, 10.6vw, 5.5rem); line-height: 1; font-weight: 900; letter-spacing: -.03em; text-transform: uppercase; }
+header .lema { margin: 0; font-size: clamp(1.125rem, 3vw, 1.5rem); line-height: 1.35; color: var(--verde); font-weight: 700; }
+.columnas { position: relative; display: grid; gap: 24px; }
+.columnas > * { min-width: 0; }
+
+.video { aspect-ratio: 16 / 9; background: var(--tinta); border-radius: 14px; overflow: hidden; display: grid; place-items: center; color: #fff; }
+.video.vertical { aspect-ratio: 9 / 16; max-height: 78vh; margin: 0 auto; max-width: 100%; }
+.video iframe, .video video { width: 100%; height: 100%; border: 0; display: block; }
+.video p { padding: 20px; margin: 0; text-align: center; }
+
+.datos { margin: 16px 0 0; padding: 16px 8px; background: var(--franja); color: #fff; border-radius: 14px; display: grid; grid-template-columns: repeat(3, auto); }
+.datos p { margin: 0; padding: 0 clamp(8px, 2vw, 20px); font-size: clamp(.8125rem, 2vw, 1rem); line-height: 1.3; }
+.datos p + p { border-left: 1px solid rgb(255 255 255 / .4); }
+.datos strong { display: block; font-size: clamp(1.25rem, 4vw, 2.125rem); line-height: 1.2; font-weight: 900; white-space: nowrap; }
+.presenta { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+.presenta img { width: 84px; height: 84px; border-radius: 50%; }
+.presenta p { margin: 0; line-height: 1.35; }
+.presenta strong { display: block; font-size: 1.25rem; font-weight: 900; }
+
+.panel { background: #fff; border-radius: 14px; padding: 26px 22px; box-shadow: 0 10px 30px rgb(16 24 63 / .14); align-self: start; }
+h2 { margin: 0 0 6px; font-size: 1.75rem; line-height: 1.15; font-weight: 900; letter-spacing: -.01em; }
+h2:focus { outline: none; }
+h3 { margin: 26px 0 4px; font-size: 1.1875rem; }
+.panel p { margin: 0 0 16px; color: var(--suave); }
+label { display: block; margin: 14px 0 5px; font-weight: 700; }
+input { width: 100%; min-height: 50px; padding: 10px 13px; border: 1.5px solid var(--linea); border-radius: 9px; font: inherit; color: var(--tinta); background: #fff; }
+input[aria-invalid="true"] { border-color: var(--error); }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+.panel .error { color: var(--error); margin: 5px 0 0; font-size: .9375rem; }
+.boton { display: block; width: 100%; min-height: 54px; padding: 13px 18px; border: 0; border-radius: 9px; background: var(--verde); color: #fff; font: inherit; font-size: 1.125rem; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; }
+.boton:hover { background: #086470; }
+.boton:disabled { opacity: .65; cursor: wait; }
+form .boton { margin-top: 22px; }
+.panel .nota { font-size: .875rem; margin: 12px 0 0; }
+.boton.copiar { background: var(--marino); margin-top: 10px; }
+.boton.copiar:hover { background: #14307f; }
+.trampa { position: absolute; left: -9999px; }
+
+@media (min-width: 860px) {
+  .fondo { -webkit-mask-image: linear-gradient(to right, transparent, #000 35%, #000 82%, transparent), linear-gradient(to top, transparent, #000 40%); mask-image: linear-gradient(to right, transparent, #000 35%, #000 82%, transparent), linear-gradient(to top, transparent, #000 40%); }
+  main { padding-top: 36px; }
+  .columnas { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; }
+  .panel { padding: 30px; }
+}
+</style>
+</head>
+<body>
+<p class="prueba" id="prueba" hidden>Modo de prueba: los registros todavía no se guardan.</p>
+
+<main>
+  <img class="fondo" src="img/fondo.jpg" alt="" width="620" height="450">
+  <header>
+    <img class="logo" src="img/logo.png" alt="Nutrición Ortomolecular" width="140" height="140">
+    <p class="invitacion" id="invitacion"></p>
+    <h1 id="nombre-evento"></h1>
+    <p class="lema" id="descripcion"></p>
+  </header>
+
+  <div class="columnas">
+    <div>
+      <div class="video" id="video"></div>
+      <div class="datos">
+        <p><span id="diaSemana"></span> <strong id="fecha"></strong></p>
+        <p><span id="zona"></span> <strong id="hora"></strong></p>
+        <p>En vivo por <strong id="lugar"></strong></p>
+      </div>
+      <div class="presenta">
+        <img src="img/isidro.jpg" alt="" width="144" height="144">
+        <p>Presenta <strong id="presenta"></strong> <span id="cargo"></span></p>
+      </div>
+    </div>
+
+    <section class="panel" id="panel">
+      <div id="registro">
+        <h2>Regístrate</h2>
+        <p>Te enviaremos por correo el enlace para conectarte.</p>
+        <form id="formulario" novalidate>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" autocomplete="name" maxlength="80" aria-describedby="e-nombre">
+          <p class="error" id="e-nombre" hidden>Escribe tu nombre.</p>
+
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="25" aria-describedby="e-telefono">
+          <p class="error" id="e-telefono" hidden>Escribe un teléfono de al menos 8 dígitos.</p>
+
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" maxlength="120" aria-describedby="e-correo">
+          <p class="error" id="e-correo" hidden>Revisa tu correo, por ejemplo: nombre@gmail.com</p>
+
+          <div class="trampa" aria-hidden="true">
+            <label for="web">No llenar</label>
+            <input id="web" name="web" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="boton" id="enviar">Registrarme</button>
+          <p class="error" id="e-envio" role="alert" hidden>No pudimos guardar tu registro. Revisa tu conexión e inténtalo de nuevo.</p>
+          <p class="nota">Usamos tus datos para enviarte la información del evento.</p>
+        </form>
+      </div>
+
+      <div id="listo" hidden>
+        <h2 id="titulo-listo" tabindex="-1">¡Registro completo!</h2>
+        <p id="mensaje-correo"></p>
+
+        <div id="bloque-comunidad">
+          <h3>Únete a la comunidad</h3>
+          <p>Ahí estaremos compartiendo más información.</p>
+          <a class="boton" id="comunidad" target="_blank" rel="noopener">Unirme a la comunidad</a>
+        </div>
+
+        <h3>Invita a un amigo</h3>
+        <p>Copia este enlace y envíaselo para que también se registre.</p>
+        <input id="enlace" readonly aria-label="Enlace para invitar">
+        <button class="boton copiar" id="copiar" type="button">Copiar enlace</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Textos del evento
+document.title = "Regístrate: " + EVENTO.nombre;
+$("nombre-evento").textContent = EVENTO.nombre;
+["invitacion", "descripcion", "diaSemana", "fecha", "zona", "hora", "lugar", "presenta", "cargo"]
+  .forEach(c => $(c).textContent = EVENTO[c]);
+$("prueba").hidden = Boolean(EVENTO.conexion);
+
+// Video
+(function () {
+  const caja = $("video");
+  if (EVENTO.videoVertical) caja.classList.add("vertical");
+  if (!EVENTO.video) {
+    const p = document.createElement("p");
+    p.textContent = "Aquí va tu video";
+    caja.append(p);
+    return;
+  }
+  const yt = EVENTO.video.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  const el = document.createElement(yt ? "iframe" : "video");
+  if (yt) {
+    el.src = "https://www.youtube-nocookie.com/embed/" + yt[1] + "?rel=0&playsinline=1";
+    el.allow = "encrypted-media; picture-in-picture; fullscreen";
+    el.referrerPolicy = "strict-origin-when-cross-origin";
+    el.title = "Video de invitación";
+  } else {
+    el.src = EVENTO.video;
+    el.controls = true;
+    el.playsInline = true;
+    el.preload = "metadata";
+  }
+  caja.append(el);
+})();
+
+// Formulario
+const reglas = {
+  nombre:   v => v.length >= 2,
+  telefono: v => v.replace(/\D/g, "").length >= 8,
+  correo:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
+};
+function validar(campo) {
+  const bien = reglas[campo]($(campo).value.trim());
+  $("e-" + campo).hidden = bien;
+  $(campo).setAttribute("aria-invalid", String(!bien));
+  return bien;
+}
+Object.keys(reglas).forEach(c => $(c).addEventListener("input", () => {
+  if ($(c).getAttribute("aria-invalid") === "true") validar(c);
+}));
+
+$("formulario").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const malos = Object.keys(reglas).filter(c => !validar(c));
+  if (malos.length) { $(malos[0]).focus(); return; }
+
+  const datos = { web: $("web").value };
+  Object.keys(reglas).forEach(c => datos[c] = $(c).value.trim());
+
+  $("enviar").disabled = true;
+  $("enviar").textContent = "Registrando…";
+  $("e-envio").hidden = true;
+  try {
+    let r;
+    if (EVENTO.conexion) {
+      // Sin encabezados: así Google acepta la petición desde otra página
+      const resp = await fetch(EVENTO.conexion, { method: "POST", body: JSON.stringify(datos) });
+      r = await resp.json();
+      if (!r.ok) throw new Error(r.error);
+    } else {
+      r = { ok: true, correoEnviado: true, comunidad: "#" };
+    }
+    mostrarListo(datos, r);
+  } catch (err) {
+    console.error(err);
+    $("e-envio").hidden = false;
+  } finally {
+    $("enviar").disabled = false;
+    $("enviar").textContent = "Registrarme";
+  }
+});
+
+function mostrarListo(datos, r) {
+  $("mensaje-correo").textContent = r.correoEnviado
+    ? "Enviamos el enlace para conectarte a " + datos.correo + ". Si no lo ves, revisa tu carpeta de spam."
+    : "Tu lugar está guardado. El enlace para conectarte llegará más tarde a " + datos.correo + ".";
+  if (r.comunidad) $("comunidad").href = r.comunidad;
+  $("bloque-comunidad").hidden = !r.comunidad;
+  $("enlace").value = location.origin === "null" || location.protocol === "file:"
+    ? location.href : location.origin + location.pathname;
+  $("registro").hidden = true;
+  $("listo").hidden = false;
+  $("titulo-listo").focus({ preventScroll: true });
+  $("panel").scrollIntoView({ block: "start" });
+}
+
+$("copiar").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("enlace").value);
+  } catch {
+    $("enlace").select();
+    if (!document.execCommand("copy")) return; // queda seleccionado para copiarlo a mano
+  }
+  $("copiar").textContent = "Enlace copiado";
+  setTimeout(() => $("copiar").textContent = "Copiar enlace", 2500);
+});
+</script>
+</body>
+</html>
