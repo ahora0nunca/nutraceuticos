@@ -37,10 +37,10 @@ const EVENTO = {
   lugar:       "ZOOM",
   presenta:    "Ing. Isidro Ramírez",
 
-  // Lo que se va a aprender. dibujo: "patente" o "franquicia"
+  // Lo que se va a aprender. dibujo: "patente" o "membresia"
   temas: [
     { dibujo: "patente",    titulo: "Patentes relacionadas con nuestros nutracéuticos" },
-    { dibujo: "franquicia", titulo: "Cómo adquirir una franquicia de distribución" }
+    { dibujo: "membresia", titulo: "Cómo adquirir una membresía de distribución" }
   ],
 
   // Archivo para agendar en iPhone. Si cambias la fecha, también hay que cambiarla ahí
@@ -414,7 +414,7 @@ $("nombre-evento").setAttribute("aria-label", EVENTO.nombre);
 // ---------- Temas ----------
 const DIBUJOS = {
   patente: '<rect x="18" y="8" width="72" height="96" rx="9" fill="#fff" stroke="#0b1f58" stroke-width="5"/><path d="M33 28h28" stroke="#0b1f58" stroke-width="6" stroke-linecap="round"/><g fill="#d5e6f2"><rect x="33" y="43" width="42" height="7" rx="3.5"/><rect x="33" y="58" width="42" height="7" rx="3.5"/></g><rect class="barra" style="--i:0" x="33" y="43" width="42" height="7" rx="3.5" fill="#1a92a0"/><rect class="barra" style="--i:1" x="33" y="58" width="28" height="7" rx="3.5" fill="#1a92a0"/><g class="punta"><path d="M76 90v25l11-7 11 7V90z" fill="#1a92a0"/><circle cx="87" cy="80" r="20" fill="#9bd351" stroke="#fff" stroke-width="4"/><path d="M78 80l6.5 6.5L97 74" fill="none" stroke="#0b1f58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>',
-  franquicia: '<path d="M60 60L22 26M60 60l38-34M60 60L22 96M60 60l38 36" stroke="#1a92a0" stroke-width="5" stroke-linecap="round"/><g fill="#9bd351"><circle class="punta" cx="22" cy="26" r="12"/><circle class="punta" cx="98" cy="26" r="12"/><circle class="punta" cx="22" cy="96" r="12"/><circle class="punta" cx="98" cy="96" r="12"/></g><circle cx="60" cy="60" r="27" fill="#0b1f58"/><path d="M47 58v14h26V58" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M47 48h26l4 10H43z" fill="#9bd351"/><path d="M60 72v-8" stroke="#fff" stroke-width="5"/>'
+  membresia: '<path d="M60 60L22 26M60 60l38-34M60 60L22 96M60 60l38 36" stroke="#1a92a0" stroke-width="5" stroke-linecap="round"/><g fill="#9bd351"><circle class="punta" cx="22" cy="26" r="12"/><circle class="punta" cx="98" cy="26" r="12"/><circle class="punta" cx="22" cy="96" r="12"/><circle class="punta" cx="98" cy="96" r="12"/></g><circle cx="60" cy="60" r="27" fill="#0b1f58"/><path d="M47 58v14h26V58" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M47 48h26l4 10H43z" fill="#9bd351"/><path d="M60 72v-8" stroke="#fff" stroke-width="5"/>'
 };
 const crea = (etiqueta, texto) => { const e = document.createElement(etiqueta); if (texto) e.textContent = texto; return e; };
 EVENTO.temas.forEach((t, i) => {
