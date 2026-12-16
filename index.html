@@ -130,7 +130,7 @@ h1 span { display: inline-block; }
 h2 { font-size: clamp(1.875rem, 4.4vw, 3.25rem); line-height: 1.08; font-weight: 900; letter-spacing: -.015em; text-wrap: balance; }
 .video { position: relative; aspect-ratio: 16 / 9; background: #061238; border-radius: 18px; overflow: hidden; display: grid; place-items: center; box-shadow: 0 24px 60px rgb(11 31 88 / .2); }
 .video.vertical { aspect-ratio: 9 / 16; width: min(100%, 400px); margin: 0 auto; }
-.video iframe, .video video { width: 100%; height: 100%; border: 0; display: block; }
+.video iframe, .video video { -webkit-touch-callout: none; width: 100%; height: 100%; border: 0; display: block; }
 .sonido { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 20px 8px 14px; border: 0; border-radius: 999px; background: rgb(255 255 255 / .95); color: var(--marino); font: inherit; font-size: 1.0625rem; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: 0 10px 30px rgb(3 10 35 / .4); transition: transform .25s var(--sale); }
 .sonido:hover { transform: scale(1.05); }
 .sonido svg { width: 28px; height: 28px; }
@@ -541,6 +541,9 @@ function arrancar(video, caja) {
     el.src = EVENTO.video;
     el.controls = true;
     el.playsInline = true;
+    // Quita las opciones de descarga del reproductor y del menú. Dificulta guardarlo, no lo impide del todo
+    el.setAttribute("controlsList", "nodownload");
+    el.addEventListener("contextmenu", e => e.preventDefault());
     el.preload = "metadata";
     el.poster = EVENTO.portadaVideo;
     let libre = !EVENTO.bloquear || !$("cerrado").hidden;
