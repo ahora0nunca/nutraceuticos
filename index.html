@@ -54,8 +54,8 @@ const EVENTO = {
   video: "invitacion.mp4",
   // Imagen que se ve antes de darle play (solo si el video es un archivo)
   portadaVideo: "img/portada-invitacion.jpg",
-  // true = la página se abre al terminar el video; false = se ve completa desde el inicio
-  bloquear: true,
+  // Segundos de video que hay que ver para que se abra el registro; 0 = abierto desde el inicio
+  abrirA: 30,
   // true si el video es vertical, false si es horizontal
   videoVertical: false,
 
@@ -142,7 +142,12 @@ h2 { font-size: clamp(1.875rem, 4.4vw, 3.25rem); line-height: 1.08; font-weight:
 .avance #falta { font-variant-numeric: tabular-nums; }
 .riel { height: 6px; margin-top: 10px; border-radius: 3px; background: #d5e6f2; overflow: hidden; }
 .riel span { display: block; height: 100%; border-radius: 3px; background: var(--verde); transform: scaleX(0); transform-origin: left; transition: transform .3s linear; }
-.bloqueado .mira { min-height: 100svh; align-content: center; }
+.bloqueado .mira, .viendo .mira { min-height: 100svh; align-content: center; transition: min-height .8s var(--sale); }
+.viendo .mira { min-height: calc(100svh - 90px); }
+.ya { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--marino); font-size: 1.1875rem; font-weight: 700; text-underline-offset: 5px; }
+.ya::after { content: ""; width: 10px; height: 10px; margin-top: -6px; border: solid var(--verde); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+@keyframes baja { 50% { transform: translateY(6px) rotate(45deg); } }
+.anima .ya::after { animation: baja 1.3s ease-in-out infinite; }
 
 /* Temas */
 .temas { padding: clamp(56px, 8vw, 104px) var(--lado); background: #fff; }
@@ -278,8 +283,6 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .anima .orbita .b { animation: gira 15s linear infinite reverse; }
 @keyframes onda { 0%, 12%, 100% { transform: none; } 6% { transform: translateY(-.13em); } }
 .anima h1 span { animation: letra .9s calc(.25s + var(--i) * 35ms) var(--sale) both, onda 7s calc(3s + var(--i) * 80ms) ease-in-out infinite; }
-@keyframes circulo { from { clip-path: circle(0 at 50% 20%); } to { clip-path: circle(150% at 50% 20%); } }
-.anima .portada.revela { animation: circulo 1.5s cubic-bezier(.5, 0, .2, 1) both; }
 .anima .temas li.aparece:not(.visto) { transform: translateX(-70px); }
 .anima .temas li.aparece:nth-child(even):not(.visto) { transform: translateX(70px); }
 .temas { overflow-x: clip; }
@@ -314,7 +317,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
     </div>
     <div class="video aparece" id="video"></div>
     <div class="avance" id="avance" hidden>
-      <p><span id="aviso" role="status">Tu registro se abre al terminar el video</span><span id="falta"></span></p>
+      <p><span id="aviso" role="status">Tu registro se abre en</span><span id="falta"></span></p>
       <div class="riel" aria-hidden="true"><span id="riel"></span></div>
     </div>
   </section>
@@ -470,7 +473,7 @@ if (ANIMA) document.querySelectorAll("h2.aparece").forEach(h => {
   }));
 });
 
-// Lluvia de hojas al completar el registro
+// Lluvia de hojas al abrirse el registro y al completarlo
 function hojas() {
   if (!ANIMA) return;
   const capa = document.createElement("div");
@@ -544,40 +547,47 @@ function cerrar() {
   setTimeout(cuenta, 1000 - Date.now() % 1000);
 })();
 
-// ---------- Lo demás aparece al terminar el video ----------
+// ---------- Lo demás aparece tras los primeros segundos del video ----------
 const VISTO = "video-" + EVENTO.inicio;
 function abrir(recien) {
-  if ($("resto").hidden === false) return;
+  if (!$("resto").hidden) return;
+  const raiz = document.documentElement.classList;
   $("resto").hidden = false;
-  document.documentElement.classList.remove("bloqueado");
+  raiz.remove("bloqueado");
+  if (!recien) return;
+  raiz.add("viendo");
   $("riel").style.transform = "none";
   $("falta").textContent = "";
-  $("aviso").textContent = "Listo, ya puedes registrarte aquí abajo";
-  if (!recien) return;
+  const a = document.createElement("a");
+  a.href = "#panel";
+  a.className = "ya";
+  a.textContent = "¡Listo! Ya puedes registrarte";
+  $("aviso").replaceChildren(a);
+  hojas();
   try { localStorage.setItem(VISTO, "1"); } catch {}
-  $("portada").classList.add("revela");
-  $("portada").scrollIntoView();
 }
-// Muestra cuánto falta y no deja adelantar el video hasta verlo completo
+// Muestra cuánto falta y no deja adelantar el video hasta que se abra el registro
 function vigilar(video) {
   let visto = 0;
   $("avance").hidden = false;
   video.addEventListener("timeupdate", () => {
     if (!$("resto").hidden || !video.duration) return;
     if (!video.seeking) visto = Math.max(visto, video.currentTime);
-    const s = Math.ceil(video.duration - video.currentTime);
+    const meta = Math.min(EVENTO.abrirA, video.duration), s = Math.ceil(meta - video.currentTime);
+    if (visto >= meta) return abrir(true);
     $("falta").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-    $("riel").style.transform = "scaleX(" + video.currentTime / video.duration + ")";
+    $("riel").style.transform = "scaleX(" + video.currentTime / meta + ")";
   });
   video.addEventListener("seeking", () => {
     if ($("resto").hidden && video.currentTime > visto + 1) video.currentTime = visto;
   });
+  // Quien lo vio completo pasa solo a la siguiente parte
   video.addEventListener("ended", () => {
-    if (!$("resto").hidden) return;
+    abrir(true);
     if (document.fullscreenElement) document.exitFullscreen();
     if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen();
-    abrir(true);
-  });
+    if (scrollY < innerHeight / 3) $("portada").scrollIntoView();
+  }, { once: true });
   // Si el video no carga, nadie se queda sin poder registrarse
   video.addEventListener("error", () => { $("avance").hidden = true; abrir(false); });
 }
@@ -633,7 +643,7 @@ function arrancar(video, caja) {
     el.addEventListener("contextmenu", e => e.preventDefault());
     el.preload = "metadata";
     el.poster = EVENTO.portadaVideo;
-    let libre = !EVENTO.bloquear || !$("cerrado").hidden;
+    let libre = !EVENTO.abrirA || !$("cerrado").hidden;
     try { libre = libre || Boolean(localStorage.getItem(VISTO) || localStorage.getItem("registro-" + EVENTO.inicio)); } catch {}
     if (!libre) {
       $("resto").hidden = true;
