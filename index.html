@@ -29,15 +29,33 @@ const EVENTO = {
   presenta:    "Ing. Isidro Ramírez",
   cargo:       "Diamante Internacional",
 
+  // Temas, tomados de tu video. dibujo: "cromosoma", "mitocondria" o "ficha"
+  temas: [
+    { dibujo: "cromosoma",   titulo: "Telómeros",       texto: "Protegen los extremos de los cromosomas." },
+    { dibujo: "mitocondria", titulo: "Mitocondrias",    texto: "Ayudan a producir energía para tus células." },
+    { dibujo: "ficha",       titulo: "Fichas técnicas", texto: "Ingredientes, cantidad por porción y estudios." }
+  ],
+
+  preguntas: [
+    ["¿Cómo entro a la presentación?", "Abre el correo de confirmación y toca el botón para conectarte. Ahí también vienen el ID y el código de acceso de Zoom."],
+    ["¿Puedo entrar desde mi celular?", "Sí. Instala antes la aplicación de Zoom y abre el enlace de tu correo desde el mismo celular."],
+    ["No me llegó el correo, ¿qué hago?", "Revisa la carpeta de spam. Si no está ahí, espera 10 minutos y regístrate otra vez con el mismo correo: te lo volvemos a enviar."],
+    ["¿Puedo invitar a alguien más?", "Sí. Al terminar tu registro puedes mandarle la invitación por WhatsApp. Cada persona se registra con su propio correo."]
+  ],
+
+  // Archivo para agendar en iPhone. Si cambias la fecha, también hay que cambiarla ahí
+  calendario: "evento.ics",
+  duracionMinutos: 60,
+
   // Para la cuenta regresiva: año-mes-día, hora y zona (-08:00 es Tijuana en invierno)
   inicio: "2026-12-17T19:00:00-08:00",
 
   // Enlace de YouTube, o el nombre de un archivo: "video.mp4"
-  video: "video.mp4",
+  video: "video-horizontal.mp4",
   // Imagen que se ve antes de darle play (solo si el video es un archivo)
   portadaVideo: "img/portada-video.jpg",
   // true si el video es vertical, false si es horizontal
-  videoVertical: true,
+  videoVertical: false,
 
   // Dirección que te da Google Apps Script (termina en /exec)
   conexion: "https://script.google.com/macros/s/AKfycbwrZrRXAZnVSXio3ZXIHJxfNxzXjV1SY2AbgqV-7_9kJAEPN6EwTgTTsCCdWTqZ9TfSXg/exec"
@@ -100,6 +118,7 @@ h1 span { display: inline-block; }
 .datos strong { display: block; font-size: clamp(1.1875rem, 3vw, 2.375rem); line-height: 1.15; font-weight: 900; white-space: nowrap; }
 .accion { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 .cuenta { font-variant-numeric: tabular-nums; color: var(--suave); }
+.local { display: block; font-size: .9375rem; }
 .cuenta strong { color: var(--marino); font-size: 1.25rem; font-weight: 700; }
 
 /* Video */
@@ -114,6 +133,23 @@ h2 { font-size: clamp(1.875rem, 4.4vw, 3.25rem); line-height: 1.08; font-weight:
 .presenta img { width: 104px; height: 104px; border-radius: 50%; border: 3px solid #2fb3c2; }
 .presenta p { line-height: 1.35; color: #c9dcf2; }
 .presenta strong { display: block; color: #fff; font-size: 1.375rem; font-weight: 700; }
+
+/* Temas */
+.temas { padding: clamp(56px, 8vw, 104px) var(--lado); background: #fff; }
+.temas ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 36px; }
+.temas li { display: grid; grid-template-columns: 96px 1fr; column-gap: 20px; align-items: center; }
+.temas svg { width: 96px; height: 96px; grid-row: 1 / span 2; overflow: visible; }
+.temas h3 { align-self: end; font-size: 1.375rem; line-height: 1.25; }
+.temas p { align-self: start; color: var(--suave); }
+
+/* Preguntas */
+.preguntas { padding: clamp(56px, 8vw, 104px) var(--lado) clamp(64px, 9vw, 120px); background: #fff; display: grid; gap: 28px; }
+.preguntas details { border-bottom: 1px solid #c9d5e8; }
+.preguntas summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; font-size: 1.1875rem; font-weight: 700; cursor: pointer; list-style: none; }
+.preguntas summary::-webkit-details-marker { display: none; }
+.preguntas summary::after { content: ""; flex: none; width: 18px; height: 18px; background: linear-gradient(var(--verde), var(--verde)) center / 18px 2.5px no-repeat, linear-gradient(var(--verde), var(--verde)) center / 2.5px 18px no-repeat; transition: transform .35s var(--sale); }
+.preguntas details[open] summary::after { transform: rotate(45deg); }
+.preguntas details p { padding: 0 38px 22px 0; max-width: 62ch; color: var(--suave); }
 
 /* Registro */
 .aparta { background: linear-gradient(#f0f9fd, #e1f2fa); padding: clamp(56px, 9vw, 112px) var(--lado); display: grid; gap: 40px; }
@@ -143,6 +179,11 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .panel #enlace { margin-top: 12px; }
 .panel .copiar { background: var(--marino); color: #fff; }
 .panel .copiar:hover { background: #16327e; box-shadow: none; }
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.panel .linea { margin-top: 0; padding: 12px 6px; min-height: 52px; background: #fff; border: 1.5px solid var(--marino); font-size: 1rem; }
+.panel .linea:hover { background: #eef6fb; box-shadow: none; }
+.panel .copiar { margin-top: 10px; }
+.texto { display: block; margin: 24px auto 0; padding: 8px; border: 0; background: none; color: var(--marino); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .trampa { position: absolute; left: -9999px; }
 .palomita { width: 64px; height: 64px; display: block; margin-bottom: 16px; }
 .palomita circle { fill: var(--hoja); transform-origin: center; }
@@ -167,6 +208,11 @@ input[aria-invalid="true"] { border-color: var(--error); }
   .aparta { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 80px; }
   .panel { padding: 38px; }
   .fijo { display: none; }
+  .temas ul { grid-template-columns: repeat(3, 1fr); gap: 56px; }
+  .temas li { display: block; }
+  .temas svg { width: 132px; height: 132px; margin-bottom: 20px; }
+  .temas p { margin-top: 4px; }
+  .preguntas { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); column-gap: 80px; align-items: start; }
 }
 
 /* Movimiento: solo si la persona no pidió reducirlo */
@@ -183,6 +229,18 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .anima .datos { animation: abre 1.1s .9s var(--sale) both; }
 .anima .accion { animation: entra .9s 1.2s var(--sale) both; }
 .anima .vacio svg { animation: pulso 2.6s ease-in-out infinite; }
+@keyframes corre { to { stroke-dashoffset: -44; } }
+@keyframes llena { from { transform: scaleX(0); } }
+@keyframes flota { 50% { transform: translateY(-5px); } }
+.punta { transform-box: fill-box; transform-origin: center; }
+.barra { transform-box: fill-box; transform-origin: left; }
+.anima .temas svg { animation: flota 5s ease-in-out infinite; }
+.anima .temas li:nth-child(2) svg { animation-delay: -1.6s; }
+.anima .temas li:nth-child(3) svg { animation-delay: -3.2s; }
+.anima .punta { animation: pulso 2.2s ease-in-out infinite; }
+.anima .crestas { animation: corre 2.4s linear infinite; }
+.anima .visto .barra { animation: llena 1s calc(.4s + var(--i) * .15s) var(--sale) both; }
+.anima .preguntas details[open] p { animation: entra .5s var(--sale) both; }
 .anima .aparece { opacity: 0; transform: translateY(34px); transition: opacity .8s var(--sale), transform .9s var(--sale); transition-delay: var(--d, 0s); }
 .anima .video.aparece { transform: translateY(50px) scale(.93); transition-duration: 1s, 1.2s; }
 .anima .aparece.visto { opacity: 1; transform: none; }
@@ -215,7 +273,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
       <div class="accion">
         <a class="boton" id="cta" href="#panel">Registrarme
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></a>
-        <p class="cuenta" id="cuenta"></p>
+        <p class="cuenta"><span id="cuenta"></span><span class="local" id="local" hidden></span></p>
       </div>
     </div>
   </section>
@@ -227,6 +285,11 @@ input[aria-invalid="true"] { border-color: var(--error); }
       <img src="img/isidro.jpg" alt="" width="144" height="144">
       <p>Presenta <strong id="presenta"></strong> <span id="cargo"></span></p>
     </div>
+  </section>
+
+  <section class="temas">
+    <h2 class="aparece">De qué vamos a hablar</h2>
+    <ul id="temas"></ul>
   </section>
 
   <section class="aparta">
@@ -270,6 +333,13 @@ input[aria-invalid="true"] { border-color: var(--error); }
         <svg class="palomita" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M20 33l8.5 8.5L45 25"/></svg>
         <h2 id="titulo-listo" tabindex="-1">¡Registro completo!</h2>
         <p id="mensaje-correo"></p>
+        <div id="bloque-agenda">
+          <h3>Agenda el evento</h3>
+          <div class="dos">
+            <a class="boton linea" id="google" target="_blank" rel="noopener">Google Calendar</a>
+            <a class="boton linea" id="apple">iPhone y otros</a>
+          </div>
+        </div>
         <div id="bloque-comunidad">
           <h3>Únete a la comunidad</h3>
           <p>Ahí estaremos compartiendo más información.</p>
@@ -277,12 +347,19 @@ input[aria-invalid="true"] { border-color: var(--error); }
         </div>
         <div>
           <h3>Invita a un amigo</h3>
-          <p>Copia este enlace y envíaselo para que también se registre.</p>
+          <p>Mándale la invitación para que también se registre.</p>
+          <a class="boton" id="whatsapp" target="_blank" rel="noopener">Invitar por WhatsApp</a>
           <input id="enlace" readonly aria-label="Enlace para invitar">
           <button class="boton copiar" id="copiar" type="button">Copiar enlace</button>
         </div>
+        <button class="texto" id="otra" type="button">Registrar a otra persona</button>
       </div>
     </div>
+  </section>
+
+  <section class="preguntas">
+    <h2 class="aparece">Preguntas frecuentes</h2>
+    <div class="aparece" id="preguntas"></div>
   </section>
 </main>
 
@@ -314,11 +391,41 @@ $("nombre-evento").setAttribute("aria-label", EVENTO.nombre);
   $("nombre-evento").append(el);
 });
 
+// ---------- Temas y preguntas ----------
+const DIBUJOS = {
+  cromosoma: '<g fill="none" stroke="#1a92a0" stroke-width="13" stroke-linecap="round"><path d="M34 22C40 44 44 52 60 60C76 68 80 76 86 98"/><path d="M86 22C80 44 76 52 60 60C44 68 40 76 34 98"/></g><g fill="#9bd351"><circle class="punta" cx="33" cy="19" r="10"/><circle class="punta" cx="87" cy="19" r="10"/><circle class="punta" cx="33" cy="101" r="10"/><circle class="punta" cx="87" cy="101" r="10"/></g><circle cx="60" cy="60" r="8" fill="#0b1f58"/>',
+  mitocondria: '<g transform="rotate(-24 60 60)"><rect x="8" y="32" width="104" height="56" rx="28" fill="#e1f2fa" stroke="#0b3775" stroke-width="5"/><path d="M24 60c0-18 10-18 10 0s10 18 10 0 10-18 10 0 10 18 10 0 10-18 10 0 10 18 10 0 8-16 8 0" fill="none" stroke="#1a92a0" stroke-width="5" stroke-linecap="round"/><path class="crestas" d="M24 60c0-18 10-18 10 0s10 18 10 0 10-18 10 0 10 18 10 0 10-18 10 0 10 18 10 0 8-16 8 0" fill="none" stroke="#9bd351" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 34"/></g>',
+  ficha: '<rect x="24" y="10" width="72" height="100" rx="9" fill="#fff" stroke="#0b1f58" stroke-width="5"/><path d="M38 30h30" stroke="#0b1f58" stroke-width="6" stroke-linecap="round"/><g fill="#d5e6f2"><rect x="38" y="46" width="44" height="8" rx="4"/><rect x="38" y="64" width="44" height="8" rx="4"/><rect x="38" y="82" width="44" height="8" rx="4"/></g><rect class="barra" style="--i:0" x="38" y="46" width="38" height="8" rx="4" fill="#1a92a0"/><rect class="barra" style="--i:1" x="38" y="64" width="24" height="8" rx="4" fill="#0b3775"/><rect class="barra" style="--i:2" x="38" y="82" width="32" height="8" rx="4" fill="#9bd351"/>'
+};
+const crea = (etiqueta, texto) => { const e = document.createElement(etiqueta); if (texto) e.textContent = texto; return e; };
+EVENTO.temas.forEach((t, i) => {
+  const li = crea("li");
+  li.className = "aparece";
+  li.style.setProperty("--d", i * .12 + "s");
+  li.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true">' + (DIBUJOS[t.dibujo] || "") + "</svg>";
+  li.append(crea("h3", t.titulo), crea("p", t.texto));
+  $("temas").append(li);
+});
+EVENTO.preguntas.forEach(([pregunta, respuesta]) => {
+  const d = crea("details");
+  d.append(crea("summary", pregunta), crea("p", respuesta));
+  $("preguntas").append(d);
+});
+
+// ---------- Hora en la zona de quien visita ----------
+(function () {
+  const f = new Date(EVENTO.inicio), forma = { weekday: "long", hour: "numeric", minute: "2-digit" };
+  const aqui = f.toLocaleString("es-MX", forma);
+  if (f < Date.now() || aqui === f.toLocaleString("es-MX", { ...forma, timeZone: "America/Tijuana" })) return;
+  $("local").textContent = "En tu zona horaria: " + aqui;
+  $("local").hidden = false;
+})();
+
 // ---------- Cuenta regresiva ----------
 (function cuenta() {
   const falta = new Date(EVENTO.inicio) - Date.now();
   if (!(falta > 0)) {
-    $("cuenta").textContent = falta > -2 * 36e5 ? "La presentación ya comenzó" : "";
+    $("cuenta").textContent = falta > -2 * 36e5 ? "La presentación ya comenzó" : "Esta presentación ya terminó";
     if (falta > -2 * 36e5) setTimeout(cuenta, 60000);
     return;
   }
@@ -520,6 +627,7 @@ $("formulario").addEventListener("submit", async ev => {
     } else {
       r = { ok: true, correoEnviado: true, comunidad: "#" };
     }
+    try { localStorage.setItem("registro-" + EVENTO.inicio, JSON.stringify({ comunidad: r.comunidad })); } catch {}
     mostrarListo(datos, r);
   } catch (err) {
     console.error(err);
@@ -530,19 +638,52 @@ $("formulario").addEventListener("submit", async ev => {
   }
 });
 
+const ENLACE = location.protocol === "file:" ? location.href : location.origin + location.pathname;
+
+// datos es null cuando la persona ya se había registrado antes en este dispositivo
 function mostrarListo(datos, r) {
-  $("mensaje-correo").textContent = r.correoEnviado
+  $("titulo-listo").textContent = datos ? "¡Registro completo!" : "Ya estás registrado";
+  $("mensaje-correo").textContent = !datos
+    ? "El enlace para conectarte está en tu correo de confirmación. Si no lo ves, revisa tu carpeta de spam."
+    : r.correoEnviado
     ? "Enviamos el enlace para conectarte a " + datos.correo + ". Si no lo ves, revisa tu carpeta de spam."
     : "Tu lugar está guardado. El enlace para conectarte llegará más tarde a " + datos.correo + ".";
   if (r.comunidad) $("comunidad").href = r.comunidad;
   $("bloque-comunidad").hidden = !r.comunidad;
-  $("enlace").value = location.protocol === "file:" ? location.href : location.origin + location.pathname;
   $("registro").hidden = true;
   $("listo").hidden = false;
   $("paso1").classList.add("hecho");
+  if (!datos) return;
   $("titulo-listo").focus({ preventScroll: true });
   $("panel").scrollIntoView({ block: "start" });
 }
+
+(function () {
+  const cuando = $("cuando").textContent;
+  const utc = ms => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const ini = Date.parse(EVENTO.inicio);
+  $("enlace").value = ENLACE;
+  $("whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(
+    "Te invito a la presentación en vivo \"" + EVENTO.nombre + "\" por Zoom. " + cuando + "\n\nRegístrate aquí: " + ENLACE);
+  $("google").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+    action: "TEMPLATE", text: EVENTO.nombre + ": presentación en vivo",
+    dates: utc(ini) + "/" + utc(ini + EVENTO.duracionMinutos * 60000),
+    location: "Zoom", details: "El enlace para entrar está en tu correo de confirmación." });
+  $("apple").href = EVENTO.calendario;
+  $("bloque-agenda").hidden = ini < Date.now();
+  try {
+    const previo = JSON.parse(localStorage.getItem("registro-" + EVENTO.inicio));
+    if (previo) mostrarListo(null, previo);
+  } catch {}
+})();
+
+$("otra").addEventListener("click", () => {
+  $("formulario").reset();
+  $("listo").hidden = true;
+  $("registro").hidden = false;
+  $("paso1").classList.remove("hecho");
+  $("nombre").focus();
+});
 
 $("copiar").addEventListener("click", async () => {
   try {

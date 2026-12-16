@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nutraceuticos//Registro//ES
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nutraceuticos-20261217@ahora0nunca.github.io
+DTSTAMP:20261216T000000Z
+DTSTART:20261218T030000Z
+DTEND:20261218T040000Z
+SUMMARY:Nutracéuticos: presentación en vivo
+LOCATION:Zoom
+DESCRIPTION:El enlace para entrar está en tu correo de confirmación.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Nutracéuticos empieza en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
