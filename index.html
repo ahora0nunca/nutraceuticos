@@ -7,7 +7,13 @@
 <meta name="description" content="Presentación en vivo por Zoom. Jueves 17 de diciembre, 7:00 PM, hora de Tijuana.">
 <meta property="og:title" content="Nutracéuticos: la naturaleza respaldada por la ciencia">
 <meta property="og:description" content="Presentación en vivo por Zoom. Jueves 17 de diciembre, 7:00 PM, hora de Tijuana.">
-<meta property="og:image" content="https://ahora0nunca.github.io/nutraceuticos/img/fondo.jpg">
+<meta property="og:image" content="https://ahora0nunca.github.io/nutraceuticos/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ahora0nunca.github.io/nutraceuticos/">
 <meta property="og:url" content="https://ahora0nunca.github.io/nutraceuticos/">
 <meta name="theme-color" content="#08194c">
 <link rel="icon" href="img/logo.png">
@@ -51,7 +57,7 @@ const EVENTO = {
   inicio: "2026-12-17T19:00:00-08:00",
 
   // Enlace de YouTube, o el nombre de un archivo: "video.mp4"
-  video: "video-horizontal.mp4",
+  video: "presentacion.mp4",
   // Imagen que se ve antes de darle play (solo si el video es un archivo)
   portadaVideo: "img/portada-video.jpg",
   // true si el video es vertical, false si es horizontal
@@ -177,6 +183,7 @@ input { width: 100%; min-height: 54px; padding: 10px 15px; border: 1.5px solid v
 input:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 4px rgb(26 146 160 / .2); }
 input[aria-invalid="true"] { border-color: var(--error); }
 .panel .error { color: var(--error); margin-top: 5px; font-size: .9375rem; }
+.sugerencia { display: block; min-height: 44px; padding: 6px 0; border: 0; background: none; color: #0b3775; font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; overflow-wrap: anywhere; }
 .panel .boton { width: 100%; margin-top: 22px; }
 .panel h3 ~ .boton, #bloque-comunidad .boton { margin-top: 12px; }
 .panel .nota { font-size: .875rem; margin-top: 12px; }
@@ -187,7 +194,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .panel .linea { text-align: center; line-height: 1.25; margin-top: 0; padding: 12px 6px; min-height: 52px; background: #fff; border: 1.5px solid var(--marino); font-size: 1rem; }
 .panel .linea:hover { background: #eef6fb; box-shadow: none; }
 .panel .copiar { margin-top: 10px; }
-.texto { display: block; margin: 24px auto 0; padding: 8px; border: 0; background: none; color: var(--marino); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.texto { display: block; min-height: 44px; margin: 20px auto 0; padding: 8px; border: 0; background: none; color: var(--marino); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .trampa { position: absolute; left: -9999px; }
 .palomita { width: 64px; height: 64px; display: block; margin-bottom: 16px; }
 .palomita circle { fill: var(--hoja); transform-origin: center; }
@@ -199,6 +206,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .fijo.visible { transform: none; visibility: visible; }
 
 @media (max-width: 899px) {
+  .lema .turquesa { color: #127683; }
   .mira .video:not(.vertical) { margin: 0 -20px; border-radius: 0; }
 }
 @media (min-width: 900px) {
@@ -264,6 +272,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 </style>
 </head>
 <body>
+<noscript><p class="prueba">Para registrarte, activa JavaScript en tu navegador o abre esta página en Chrome o Safari.</p></noscript>
 <p class="prueba" id="prueba" hidden>Modo de prueba: los registros todavía no se guardan.</p>
 
 <main>
@@ -328,6 +337,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
           <label for="correo">Correo electrónico</label>
           <input id="correo" name="correo" type="email" autocomplete="email" maxlength="120" aria-describedby="e-correo">
           <p class="error" id="e-correo" hidden>Revisa tu correo, por ejemplo: nombre@gmail.com</p>
+          <button class="sugerencia" id="sugerencia" type="button" hidden></button>
 
           <div class="trampa" aria-hidden="true">
             <label for="web">No llenar</label>
@@ -338,6 +348,11 @@ input[aria-invalid="true"] { border-color: var(--error); }
           <p class="error" id="e-envio" role="alert" hidden>No pudimos guardar tu registro. Revisa tu conexión e inténtalo de nuevo.</p>
           <p class="nota">Usamos tus datos para enviarte la información del evento.</p>
         </form>
+      </div>
+
+      <div id="cerrado" hidden>
+        <h2>Esta presentación ya terminó</h2>
+        <p>El registro está cerrado. Gracias por tu interés.</p>
       </div>
 
       <div id="listo" hidden>
@@ -433,10 +448,17 @@ EVENTO.preguntas.forEach(([pregunta, respuesta]) => {
 })();
 
 // ---------- Cuenta regresiva ----------
+// Dos horas después del inicio se cierra el registro
+function cerrar() {
+  $("registro").hidden = $("listo").hidden = true;
+  $("cerrado").hidden = false;
+  document.querySelectorAll('a[href="#panel"]').forEach(a => a.hidden = true);
+}
 (function cuenta() {
   const falta = new Date(EVENTO.inicio) - Date.now();
   if (!(falta > 0)) {
     $("cuenta").textContent = falta > -2 * 36e5 ? "La presentación ya comenzó" : "Esta presentación ya terminó";
+    if (falta <= -2 * 36e5) cerrar();
     if (falta > -2 * 36e5) setTimeout(cuenta, 60000);
     return;
   }
@@ -459,7 +481,9 @@ function arrancar(video, caja) {
   b.type = "button";
   b.className = "sonido";
   b.innerHTML = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v6h4l6 5V6l-6 5z" fill="currentColor"/><path d="M18.5 10.5a5 5 0 0 1 0 7M21.5 7a10 10 0 0 1 0 14"/></svg>Ver con sonido';
-  const quitar = () => { video.loop = false; video.controls = true; b.remove(); };
+  // La vista previa sin sonido se detiene al salir de la pantalla
+  const ojoVideo = new IntersectionObserver(([e]) => e.isIntersecting ? video.play().catch(() => {}) : video.pause());
+  const quitar = () => { ojoVideo.disconnect(); video.loop = false; video.controls = true; b.remove(); };
   b.addEventListener("click", () => {
     quitar();
     video.currentTime = 0;
@@ -470,7 +494,7 @@ function arrancar(video, caja) {
   setTimeout(() => {
     caja.append(b);
     // Si el teléfono no permite el arranque (ahorro de batería), quedan los controles normales
-    video.play().catch(() => quitar());
+    video.play().then(() => ojoVideo.observe(video), quitar);
   });
 }
 (function () {
@@ -645,6 +669,28 @@ Object.keys(reglas).forEach(c => $(c).addEventListener("input", () => {
   if ($(c).getAttribute("aria-invalid") === "true") validar(c);
 }));
 
+// Un error al escribir el correo significa que nunca llega el enlace
+const DOMINIOS = {
+  "gmail.com": ["gmial.com", "gmai.com", "gmal.com", "gamil.com", "gmail.con", "gmail.co", "gmail.cm", "gmil.com", "gnail.com", "gmail.com.mx", "gmaill.com"],
+  "hotmail.com": ["hotmial.com", "hotmai.com", "hotmal.com", "hotmail.con", "hotmail.co", "hormail.com", "homail.com", "hotmil.com"],
+  "outlook.com": ["outlok.com", "outlook.con", "outlook.co", "outloo.com"],
+  "yahoo.com": ["yaho.com", "yahoo.con", "yahoo.co", "yhoo.com"],
+  "icloud.com": ["iclod.com", "icloud.con", "icloud.co", "iclou.com"]
+};
+$("correo").addEventListener("input", () => $("sugerencia").hidden = true);
+$("correo").addEventListener("change", () => {
+  const [usuario, dominio = ""] = $("correo").value.trim().split("@");
+  const bueno = Object.keys(DOMINIOS).find(d => DOMINIOS[d].includes(dominio.toLowerCase()));
+  $("sugerencia").hidden = !bueno;
+  if (bueno) $("sugerencia").textContent = "¿Quisiste decir " + usuario + "@" + bueno + "?";
+});
+$("sugerencia").addEventListener("click", () => {
+  $("correo").value = $("sugerencia").textContent.slice("¿Quisiste decir ".length, -1);
+  $("sugerencia").hidden = true;
+  validar("correo");
+  $("correo").focus();
+});
+
 $("formulario").addEventListener("submit", async ev => {
   ev.preventDefault();
   const malos = Object.keys(reglas).filter(c => !validar(c));
@@ -712,7 +758,7 @@ function mostrarListo(datos, r) {
   $("bloque-agenda").hidden = ini < Date.now();
   try {
     const previo = JSON.parse(localStorage.getItem("registro-" + EVENTO.inicio));
-    if (previo) mostrarListo(null, previo);
+    if (previo && $("cerrado").hidden) mostrarListo(null, previo);
   } catch {}
 })();
 
