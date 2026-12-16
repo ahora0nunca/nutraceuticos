@@ -184,7 +184,6 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .panel .linea { text-align: center; line-height: 1.25; margin-top: 0; padding: 12px 6px; min-height: 52px; background: #fff; border: 1.5px solid var(--marino); font-size: 1rem; }
 .panel .linea:hover { background: #eef6fb; box-shadow: none; }
 .panel .copiar { margin-top: 10px; }
-.texto { display: block; min-height: 44px; margin: 20px auto 0; padding: 8px; border: 0; background: none; color: var(--marino); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .trampa { position: absolute; left: -9999px; }
 .palomita { width: 64px; height: 64px; display: block; margin-bottom: 16px; }
 .palomita circle { fill: var(--hoja); transform-origin: center; }
@@ -356,17 +355,17 @@ input[aria-invalid="true"] { border-color: var(--error); }
         <svg class="palomita" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M20 33l8.5 8.5L45 25"/></svg>
         <h2 id="titulo-listo" tabindex="-1">¡Registro completo!</h2>
         <p id="mensaje-correo"></p>
+        <div id="bloque-comunidad">
+          <h3 id="titulo-comunidad">Entra a la comunidad</h3>
+          <p id="aviso-comunidad" role="status">En WhatsApp, toca «Unirte al grupo» para entrar.</p>
+          <a class="boton" id="comunidad">Abrir la comunidad</a>
+        </div>
         <div id="bloque-agenda">
           <h3>Agenda el evento</h3>
           <div class="dos">
             <a class="boton linea" id="google" target="_blank" rel="noopener">Google Calendar</a>
             <a class="boton linea" id="apple">iPhone y otros</a>
           </div>
-        </div>
-        <div id="bloque-comunidad">
-          <h3>Únete a la comunidad</h3>
-          <p>Ahí estaremos compartiendo más información.</p>
-          <a class="boton" id="comunidad" target="_blank" rel="noopener">Unirme a la comunidad</a>
         </div>
         <div>
           <h3>Invita a un amigo</h3>
@@ -375,7 +374,6 @@ input[aria-invalid="true"] { border-color: var(--error); }
           <input id="enlace" readonly aria-label="Enlace para invitar">
           <button class="boton copiar" id="copiar" type="button">Copiar enlace</button>
         </div>
-        <button class="texto" id="otra" type="button">Registrar a otra persona</button>
       </div>
     </div>
   </section>
@@ -775,6 +773,23 @@ function mostrarListo(datos, r) {
   if (!datos) return;
   $("titulo-listo").focus({ preventScroll: true });
   $("panel").scrollIntoView({ block: "start" });
+  if (r.comunidad) llevarAComunidad(r.comunidad);
+}
+
+// Abre WhatsApp sola después de registrarse. WhatsApp siempre pide que la persona confirme su entrada.
+// Si toca algo antes, no se le interrumpe: le queda el botón.
+function llevarAComunidad(enlace) {
+  const aviso = $("aviso-comunidad"), normal = aviso.textContent;
+  $("titulo-comunidad").textContent = "Te estamos llevando a la comunidad";
+  aviso.textContent = "WhatsApp se abrirá en unos segundos. Ahí toca «Unirte al grupo» para entrar.";
+  const terminar = () => {
+    clearTimeout(espera);
+    $("listo").removeEventListener("click", terminar);
+    $("titulo-comunidad").textContent = "Entra a la comunidad";
+    aviso.textContent = normal;
+  };
+  const espera = setTimeout(() => { terminar(); location.href = enlace; }, 5000);
+  $("listo").addEventListener("click", terminar);
 }
 
 (function () {
@@ -795,14 +810,6 @@ function mostrarListo(datos, r) {
     if (previo && $("cerrado").hidden) mostrarListo(null, previo);
   } catch {}
 })();
-
-$("otra").addEventListener("click", () => {
-  $("formulario").reset();
-  $("listo").hidden = true;
-  $("registro").hidden = false;
-  $("paso1").classList.remove("hecho");
-  $("nombre").focus();
-});
 
 $("copiar").addEventListener("click", async () => {
   try {
