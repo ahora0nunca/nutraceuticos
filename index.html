@@ -24,7 +24,6 @@
    ============================================================ */
 const EVENTO = {
   // Lo que se lee junto al video
-  tituloVideo: "Mira el video y regístrate gratis",
 
   // Lo que va entre *asteriscos* sale en turquesa
   invitacion:  "Regístrate al evento *sin costo*",
@@ -323,7 +322,6 @@ input[aria-invalid="true"] { border-color: var(--error); }
     <canvas id="red" aria-hidden="true"></canvas>
     <div class="titulo aparece">
       <h2 id="nombre-video"></h2>
-      <p id="tituloVideo"></p>
     </div>
     <div class="video aparece" id="video"></div>
     <div class="avance" id="avance" hidden>
@@ -450,7 +448,7 @@ const ANIMA = document.documentElement.classList.contains("anima");
 
 // ---------- Textos del evento ----------
 document.title = "Regístrate: " + EVENTO.nombre;
-["invitacion", "descripcion", "diaSemana", "fecha", "zona", "hora", "lugar", "presenta", "tituloVideo"]
+["invitacion", "descripcion", "diaSemana", "fecha", "zona", "hora", "lugar", "presenta"]
   .forEach(c => EVENTO[c].split("*").forEach((trozo, i) => {
     const el = document.createElement("span");
     if (i % 2) el.className = "turquesa";
