@@ -69,8 +69,23 @@ const INVITA = (new URLSearchParams(location.search).get("de") || "").normalize(
 Object.assign(EVENTO, {
   "isidro-ramirez": { diaSemana: "Miércoles", fecha: "23 DIC", inicio: "2026-12-23T19:00:00-08:00", calendario: "evento-23-dic.ics" }
 }[INVITA]);
+// Clic del anuncio de Meta: se conserva para saber qué anuncio trajo el registro
+const CLIC = new URLSearchParams(location.search).get("fbclid");
 if (INVITA && location.protocol !== "file:") {
-  history.replaceState(null, "", location.pathname.replace(/[^/]*$/, "") + INVITA + location.hash);
+  history.replaceState(null, "", location.pathname.replace(/[^/]*$/, "") + INVITA +
+    (CLIC ? "?fbclid=" + encodeURIComponent(CLIC) : "") + location.hash);
+}
+// Píxel de Meta: solo en el enlace de Isidro. No envía nombre, teléfono ni correo
+const PIXEL = { "isidro-ramirez": "791127570233574" }[INVITA];
+if (PIXEL && location.protocol !== "file:") {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("set", "autoConfig", false, PIXEL);
+  fbq("init", PIXEL);
+  fbq("track", "PageView");
 }
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");
 </script>
@@ -400,7 +415,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
           <button class="boton" id="enviar">Registrarme</button>
           <p class="error" id="e-envio" role="alert" hidden>No pudimos guardar tu registro. Revisa tu conexión e inténtalo de nuevo.</p>
           <p class="nota">Regístrate para recibir el enlace 🔗 para conectarte.</p>
-          <p class="nota"><strong>Aviso de privacidad:</strong> tus datos los recibe el Ing. Isidro Ramírez y los usa para contactarte sobre este evento. Si entras al grupo de WhatsApp, los demás integrantes podrán ver tu número.</p>
+          <p class="nota"><strong>Aviso de privacidad:</strong> tus datos los recibe el Ing. Isidro Ramírez y los usa para contactarte sobre este evento. Si entras al grupo de WhatsApp, los demás integrantes podrán ver tu número.<span id="aviso-pixel" hidden> Esta página usa el píxel de Meta (cookies) para medir las visitas y los registros que llegan de nuestros anuncios.</span></p>
         </form>
       </div>
 
@@ -458,6 +473,7 @@ document.title = "Regístrate: " + EVENTO.nombre;
 $("cuando").textContent = EVENTO.diaSemana + " " + EVENTO.fecha + ", " + EVENTO.hora + ", " +
   EVENTO.zona.charAt(0).toLowerCase() + EVENTO.zona.slice(1) + ".";
 $("prueba").hidden = Boolean(EVENTO.conexion);
+$("aviso-pixel").hidden = !PIXEL;
 
 ["nombre-evento", "nombre-video"].forEach(id => {
   $(id).setAttribute("aria-label", EVENTO.nombre);
@@ -904,6 +920,7 @@ $("formulario").addEventListener("submit", async ev => {
       r = { ok: true, correoEnviado: true, comunidad: "#" };
     }
     try { localStorage.setItem("registro-" + EVENTO.inicio, JSON.stringify({ comunidad: r.comunidad })); } catch {}
+    if (PIXEL && window.fbq && !datos.web) fbq("track", "CompleteRegistration", { content_name: EVENTO.nombre });
     mostrarListo(datos, r);
   } catch (err) {
     console.error(err);
