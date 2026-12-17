@@ -205,6 +205,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .palomita path { fill: none; stroke: var(--marino); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; }
 
 /* Botón fijo en celular */
+.pie { background: var(--marino); color: #fff; padding: 22px 20px calc(22px + env(safe-area-inset-bottom)); text-align: center; font-size: .9375rem; }
 .fijo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / .94); box-shadow: 0 -6px 24px rgb(11 31 88 / .14); transform: translateY(110%); visibility: hidden; transition: transform .45s var(--sale), visibility .45s; }
 .fijo .boton { width: 100%; min-height: 52px; }
 .fijo.visible { transform: none; visibility: visible; }
@@ -439,6 +440,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
     </div>
   </section>
 
+  <footer class="pie">Desarrollado por <strong>Soluciones en tu Negocio</strong></footer>
   </div>
 </main>
 
