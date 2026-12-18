@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regístrate: Nutracéuticos</title>
-<meta name="description" content="Presentación en vivo por Zoom. Jueves 17 de diciembre, 7:00 PM, hora de Tijuana.">
+<meta name="description" content="Presentación en vivo por Zoom. Miércoles 23 de diciembre, 7:00 PM, hora de Tijuana.">
 <meta property="og:title" content="Nutracéuticos: la naturaleza respaldada por la ciencia">
-<meta property="og:description" content="Presentación en vivo por Zoom. Jueves 17 de diciembre, 7:00 PM, hora de Tijuana.">
-<meta property="og:image" content="https://ahora0nunca.github.io/nutraceuticos/img/compartir.jpg">
+<meta property="og:description" content="Presentación en vivo por Zoom. Miércoles 23 de diciembre, 7:00 PM, hora de Tijuana.">
+<meta property="og:image" content="https://ahora0nunca.github.io/nutraceuticos/img/compartir-23-dic.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -29,8 +29,8 @@ const EVENTO = {
   invitacion:  "Regístrate al evento *sin costo*",
   nombre:      "Nutracéuticos",
   descripcion: "La *naturaleza* respaldada por la *ciencia*",
-  diaSemana:   "Jueves",
-  fecha:       "17 DIC",
+  diaSemana:   "Miércoles",
+  fecha:       "23 DIC",
   zona:        "Hora de Tijuana",
   hora:        "7:00 PM",
   lugar:       "ZOOM",
@@ -43,11 +43,11 @@ const EVENTO = {
   ],
 
   // Archivo para agendar en iPhone. Si cambias la fecha, también hay que cambiarla ahí
-  calendario: "evento.ics",
+  calendario: "evento-23-dic.ics",
   duracionMinutos: 60,
 
   // Para la cuenta regresiva: año-mes-día, hora y zona (-08:00 es Tijuana en invierno)
-  inicio: "2026-12-17T19:00:00-08:00",
+  inicio: "2026-12-23T19:00:00-08:00",
 
   // Enlace de YouTube, o el nombre de un archivo: "video.mp4"
   video: "invitacion.mp4",
@@ -67,7 +67,7 @@ const INVITA = (new URLSearchParams(location.search).get("de") || "").normalize(
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 // Quien tiene otra fecha. Los demás usan la de arriba
 Object.assign(EVENTO, {
-  "isidro-ramirez": { diaSemana: "Miércoles", fecha: "23 DIC", inicio: "2026-12-23T19:00:00-08:00", calendario: "evento-23-dic.ics" }
+  "prudencia-lopez": { diaSemana: "Jueves", fecha: "17 DIC", inicio: "2026-12-17T19:00:00-08:00", calendario: "evento.ics" }
 }[INVITA]);
 // Clic del anuncio de Meta: se conserva para saber qué anuncio trajo el registro
 const CLIC = new URLSearchParams(location.search).get("fbclid");
