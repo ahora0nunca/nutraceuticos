@@ -326,6 +326,24 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .anima .panel.visto #correo, .anima .panel.visto [for="correo"] { animation-delay: .24s !important; }
 .anima .panel.visto #enviar { animation-delay: .36s !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+
+/* ---------- Toque navideño (quitar después de las fiestas) ---------- */.nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+.luces { position: absolute; left: 0; right: 0; top: 0; height: 38px; pointer-events: none; z-index: 3; overflow: hidden; }
+.luces svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.luces i { position: absolute; top: 0; width: 11px; height: 16px; margin-left: -5.5px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: foco 2.4s ease-in-out infinite; animation-delay: var(--d); }
+.luces i::before { content: ""; position: absolute; left: 2.5px; top: -4px; width: 6px; height: 5px; border-radius: 2px; background: #3d4a5c; }
+@keyframes foco { 0%, 100% { opacity: 1; box-shadow: 0 0 12px 3px var(--c); } 50% { opacity: .35; box-shadow: 0 0 2px 0 var(--c); } }
+.datos { position: relative; }
+.datos .luces { top: -17px; height: 30px; overflow: visible; }
+
+.festivo { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 6px 14px 6px 10px; border-radius: 999px;
+  background: linear-gradient(90deg, #fff4f1, #f2fbef); border: 1px solid #f0d3cc; color: #b3262b; font-weight: 700; font-size: .95rem;
+  animation: brilla 3.2s ease-in-out infinite; }
+.festivo b { color: #2c8a45; }
+@keyframes brilla { 0%, 100% { box-shadow: 0 0 0 0 rgb(244 197 66 / 0); } 50% { box-shadow: 0 0 18px 2px rgb(244 197 66 / .45); } }
+
+@media (prefers-reduced-motion: reduce) { .nieve, .luces i, .festivo { animation: none !important; } .nieve { display: none; } }
 </style>
 </head>
 <body>
@@ -998,6 +1016,59 @@ $("copiar").addEventListener("click", async () => {
   $("copiar").textContent = "Enlace copiado";
   setTimeout(() => $("copiar").textContent = "Copiar enlace", 2500);
 });
+</script>
+<script>
+// ---------- Toque navideño (quitar después de las fiestas) ----------
+const DENSIDAD = .6; const CON_DATOS = false;
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas"); c.className = "nieve"; c.setAttribute("aria-hidden", "true"); document.body.append(c);
+  const x = c.getContext("2d"), tonos = ["174,219,236", "155,205,228", "214,238,247", "255,255,255"];
+  let W, H, copos = [];
+  const N = () => Math.round((innerWidth < 700 ? 34 : 64) * DENSIDAD);
+  function medir() { W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio; }
+  function nuevo(arriba) { const r = (1.6 + Math.random() * 3.2) * devicePixelRatio;
+    return { x: Math.random() * W, y: arriba ? -r * 4 : Math.random() * H, r, v: (.25 + Math.random() * .6) * devicePixelRatio,
+      f: Math.random() * 6.28, a: .55 + Math.random() * .4, t: tonos[Math.random() * tonos.length | 0], estrella: Math.random() < .22 }; }
+  medir(); addEventListener("resize", medir); for (let i = 0; i < N(); i++) copos.push(nuevo());
+  function estrella(p) { x.save(); x.translate(p.x, p.y); x.rotate(p.f); x.lineWidth = p.r * .32; x.lineCap = "round";
+    for (let k = 0; k < 3; k++) { x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(-p.r * 1.6, 0); x.lineTo(p.r * 1.6, 0); x.stroke(); } x.restore(); }
+  (function cuadro() {
+    x.clearRect(0, 0, W, H);
+    for (const p of copos) {
+      p.y += p.v; p.f += .012; p.x += Math.sin(p.f) * .35 * devicePixelRatio;
+      if (p.y > H + 10) Object.assign(p, nuevo(true));
+      x.fillStyle = x.strokeStyle = "rgba(" + p.t + "," + p.a + ")";
+      x.shadowColor = "rgba(26,146,160,.35)"; x.shadowBlur = p.r * 1.2;
+      if (p.estrella) estrella(p); else { x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.29); x.fill(); }
+    }
+    requestAnimationFrame(cuadro);
+  })();
+})();
+
+(function () {
+  const colores = ["#e23b3b", "#2fa84f", "#f4c542", "#3b8ee2"];
+  function guirnalda(donde, paso, hondo) {
+    const g = document.createElement("div"); g.className = "luces"; g.setAttribute("aria-hidden", "true"); donde.prepend(g);
+    function pintar() {
+      const W = g.clientWidth, n = Math.max(4, Math.round(W / paso)), s = W / n;
+      let d = "M0 4", html = "";
+      for (let i = 0; i < n; i++) { const a = i * s, b = a + s; d += " Q" + (a + s / 2) + " " + (4 + hondo * 2) + " " + b + " 4";
+        const cx = a + s / 2, cy = 4 + hondo;
+        html += '<i style="left:' + cx + "px;top:" + (cy + 1) + "px;--c:" + colores[i % 4] + ";--d:" + (-(i * 0.37) % 2.4).toFixed(2) + 's"></i>'; }
+      g.innerHTML = '<svg viewBox="0 0 ' + W + ' 40" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#3d4a5c" stroke-width="1.6" stroke-opacity=".7"/></svg>' + html;
+    }
+    pintar(); new ResizeObserver(pintar).observe(g);
+  }
+  guirnalda(document.querySelector(".mira"), 46, 9);
+  if (CON_DATOS) guirnalda(document.querySelector(".datos"), 52, 5);
+})();
+
+(function () {
+  const p = document.getElementById("invitacion"), e = document.createElement("div");
+  e.className = "festivo"; e.innerHTML = "<span aria-hidden=\"true\">🎄</span> ¡Felices fiestas! <b>Te esperamos</b>";
+  p.before(e);
+})();
 </script>
 </body>
 </html>
