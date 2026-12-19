@@ -344,6 +344,18 @@ input[aria-invalid="true"] { border-color: var(--error); }
 @keyframes brilla { 0%, 100% { box-shadow: 0 0 0 0 rgb(244 197 66 / 0); } 50% { box-shadow: 0 0 18px 2px rgb(244 197 66 / .45); } }
 
 @media (prefers-reduced-motion: reduce) { .nieve, .luces i, .festivo { animation: none !important; } .nieve { display: none; } }
+
+/* ---------- Mensaje al pausar el video ---------- */
+.pausa { position: absolute; inset: 0; z-index: 2; container-type: inline-size; }
+.pausa[hidden] { display: none; }
+.pausa button { width: 100%; height: 100%; padding: 12px 20px; border: 0; background: var(--franja); color: #fff; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2.4cqw, 22px); text-align: center; }
+.pausa button:focus-visible { outline-offset: -6px; outline-color: #fff; }
+.pausa strong { font-size: clamp(1.875rem, 8cqw, 4rem); line-height: 1; font-weight: 900; color: var(--hoja); }
+.pausa .frase { max-width: 24em; font-size: clamp(1.0625rem, 3.6cqw, 1.875rem); line-height: 1.25; font-weight: 700; text-wrap: balance; }
+.pausa .seguir { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 20px; border-radius: 999px; background: var(--hoja); color: var(--marino); font-size: clamp(1rem, 2.4cqw, 1.25rem); font-weight: 700; }
+.pausa svg { width: 16px; height: 16px; flex: none; }
+.anima .pausa button { animation: aparecePausa .3s ease-out; }
+@keyframes aparecePausa { from { opacity: 0; } }
 </style>
 </head>
 <body>
@@ -663,6 +675,23 @@ function arrancar(video, caja) {
     video.play().then(() => ojoVideo.observe(video), quitar);
   });
 }
+// Mensaje al pausar: solo si la persona detuvo el video, no en la vista previa sin sonido ni al adelantarlo
+function alPausar(video, caja) {
+  const p = document.createElement("div");
+  p.className = "pausa";
+  p.hidden = true;
+  p.innerHTML = '<button type="button"><strong>¡Espera!</strong><span class="frase">Lo que viene ahora es justo la parte que lo cambia todo.</span><span class="seguir"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Toca para seguir viendo</span></button>';
+  let espera;
+  const quitar = () => { clearTimeout(espera); p.hidden = true; };
+  video.addEventListener("pause", () => {
+    clearTimeout(espera);
+    if (!video.controls || document.hidden) return;
+    espera = setTimeout(() => { if (video.paused && !video.ended && !video.seeking) p.hidden = false; }, 250);
+  });
+  ["play", "seeking", "ended", "error"].forEach(e => video.addEventListener(e, quitar));
+  p.firstChild.addEventListener("click", () => { quitar(); video.focus({ preventScroll: true }); video.play().catch(() => {}); });
+  caja.append(p);
+}
 (function () {
   const caja = $("video");
   if (EVENTO.videoVertical) { caja.classList.add("vertical"); caja.parentElement.classList.add("con-vertical"); }
@@ -694,6 +723,7 @@ function arrancar(video, caja) {
       vigilar(el);
     }
     if (ANIMA) arrancar(el, caja);
+    alPausar(el, caja);
   }
   caja.append(el);
 })();
