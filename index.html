@@ -67,7 +67,6 @@ const INVITA = (new URLSearchParams(location.search).get("de") || "").normalize(
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 // Quien tiene otra fecha. Los demás usan la de arriba
 Object.assign(EVENTO, {
-  "prudencia-lopez": { diaSemana: "Jueves", fecha: "17 DIC", inicio: "2026-12-17T19:00:00-08:00", calendario: "evento.ics" }
 }[INVITA]);
 // Clic del anuncio de Meta: se conserva para saber qué anuncio trajo el registro
 const CLIC = new URLSearchParams(location.search).get("fbclid");
@@ -75,8 +74,8 @@ if (INVITA && location.protocol !== "file:") {
   history.replaceState(null, "", location.pathname.replace(/[^/]*$/, "") + INVITA +
     (CLIC ? "?fbclid=" + encodeURIComponent(CLIC) : "") + location.hash);
 }
-// Píxel de Meta: solo en el enlace de Isidro. No envía nombre, teléfono ni correo
-const PIXEL = { "isidro-ramirez": "791127570233574" }[INVITA];
+// Píxel de Meta: solo en los enlaces con campaña pagada. No envía nombre, teléfono ni correo
+const PIXEL = { "isidro-ramirez": "791127570233574", "prudencia-lopez": "791127570233574" }[INVITA];
 if (PIXEL && location.protocol !== "file:") {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
